@@ -7,6 +7,7 @@ public class GildedRose
     private const string AgedBrie = "Aged Brie";
     private const string BackstagePass = "Backstage passes to a TAFKAL80ETC concert";
     private const string Sulfuras = "Sulfuras, Hand of Ragnaros";
+    private const string Conjured = "Conjured Mana Cake";
 
     IList<Item> Items;
 
@@ -29,6 +30,8 @@ public class GildedRose
             UpdateAgedBrie(item);
         else if (item.Name == BackstagePass)
             UpdateBackstagePass(item);
+        else if (item.Name == Conjured)
+            UpdateConjured(item);
         else if (item.Name != Sulfuras)
             UpdateNormalItem(item);
 
@@ -41,6 +44,11 @@ public class GildedRose
                 IncreaseQuality(item);
             else if (item.Name == BackstagePass)
                 item.Quality = 0;
+            else if (item.Name == Conjured)
+            {
+                DecreaseQuality(item);
+                DecreaseQuality(item);
+            }
             else if (item.Name != Sulfuras)
                 DecreaseQuality(item);
         }
@@ -48,6 +56,12 @@ public class GildedRose
 
     private void UpdateNormalItem(Item item)
     {
+        DecreaseQuality(item);
+    }
+
+    private void UpdateConjured(Item item)
+    {
+        DecreaseQuality(item);
         DecreaseQuality(item);
     }
 
