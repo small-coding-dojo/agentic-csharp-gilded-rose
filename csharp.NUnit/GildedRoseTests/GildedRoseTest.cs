@@ -60,4 +60,13 @@ public class GildedRoseTest
         app.UpdateQuality();
         Assert.That(items[0].SellIn, Is.EqualTo(0));
     }
+
+    [Test]
+    public void AgedBrie_QualityIncreasesByOne_BeforeSellDate()
+    {
+        var items = new List<Item> { new Item { Name = "Aged Brie", SellIn = 5, Quality = 10 } };
+        var app = new GildedRose(items);
+        app.UpdateQuality();
+        Assert.That(items[0].Quality, Is.EqualTo(11));
+    }
 }
