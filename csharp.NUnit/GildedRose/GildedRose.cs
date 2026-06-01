@@ -34,51 +34,44 @@ public class GildedRose
         if (item.SellIn < 0)
         {
             if (item.Name == "Aged Brie")
-            {
-                if (item.Quality < 50)
-                    item.Quality = item.Quality + 1;
-            }
+                IncreaseQuality(item);
             else if (item.Name == "Backstage passes to a TAFKAL80ETC concert")
-            {
-                item.Quality = item.Quality - item.Quality;
-            }
+                item.Quality = 0;
             else if (item.Name != "Sulfuras, Hand of Ragnaros")
-            {
-                if (item.Quality > 0)
-                    item.Quality = item.Quality - 1;
-            }
+                DecreaseQuality(item);
         }
     }
 
     private void UpdateNormalItem(Item item)
     {
-        if (item.Quality > 0)
-            item.Quality = item.Quality - 1;
+        DecreaseQuality(item);
     }
 
     private void UpdateAgedBrie(Item item)
     {
-        if (item.Quality < 50)
-            item.Quality = item.Quality + 1;
+        IncreaseQuality(item);
     }
 
     private void UpdateBackstagePass(Item item)
     {
+        IncreaseQuality(item);
+
+        if (item.SellIn < 11)
+            IncreaseQuality(item);
+
+        if (item.SellIn < 6)
+            IncreaseQuality(item);
+    }
+
+    private void IncreaseQuality(Item item)
+    {
         if (item.Quality < 50)
-        {
             item.Quality = item.Quality + 1;
+    }
 
-            if (item.SellIn < 11)
-            {
-                if (item.Quality < 50)
-                    item.Quality = item.Quality + 1;
-            }
-
-            if (item.SellIn < 6)
-            {
-                if (item.Quality < 50)
-                    item.Quality = item.Quality + 1;
-            }
-        }
+    private void DecreaseQuality(Item item)
+    {
+        if (item.Quality > 0)
+            item.Quality = item.Quality - 1;
     }
 }
