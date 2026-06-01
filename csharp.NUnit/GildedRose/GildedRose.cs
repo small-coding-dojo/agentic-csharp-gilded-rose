@@ -4,6 +4,10 @@ namespace GildedRoseKata;
 
 public class GildedRose
 {
+    private const string AgedBrie = "Aged Brie";
+    private const string BackstagePass = "Backstage passes to a TAFKAL80ETC concert";
+    private const string Sulfuras = "Sulfuras, Hand of Ragnaros";
+
     IList<Item> Items;
 
     public GildedRose(IList<Item> Items)
@@ -21,23 +25,23 @@ public class GildedRose
 
     private void UpdateItem(Item item)
     {
-        if (item.Name == "Aged Brie")
+        if (item.Name == AgedBrie)
             UpdateAgedBrie(item);
-        else if (item.Name == "Backstage passes to a TAFKAL80ETC concert")
+        else if (item.Name == BackstagePass)
             UpdateBackstagePass(item);
-        else if (item.Name != "Sulfuras, Hand of Ragnaros")
+        else if (item.Name != Sulfuras)
             UpdateNormalItem(item);
 
-        if (item.Name != "Sulfuras, Hand of Ragnaros")
+        if (item.Name != Sulfuras)
             item.SellIn--;
 
         if (item.SellIn < 0)
         {
-            if (item.Name == "Aged Brie")
+            if (item.Name == AgedBrie)
                 IncreaseQuality(item);
-            else if (item.Name == "Backstage passes to a TAFKAL80ETC concert")
+            else if (item.Name == BackstagePass)
                 item.Quality = 0;
-            else if (item.Name != "Sulfuras, Hand of Ragnaros")
+            else if (item.Name != Sulfuras)
                 DecreaseQuality(item);
         }
     }
