@@ -28,7 +28,7 @@ public class GildedRoseTest
     [Test]
     public void NormalItem_QualityDecreasesByTwo_AfterSellDate()
     {
-        var items = new List<Item> { new Item { Name = "Normal", SellIn = 0, Quality = 10 } };
+        var items = new List<Item> { new Item { Name = "Normal", SellIn = -1, Quality = 10 } };
         var app = new GildedRose(items);
         app.UpdateQuality();
         Assert.That(items[0].Quality, Is.EqualTo(8));
@@ -38,6 +38,15 @@ public class GildedRoseTest
     public void NormalItem_QualityNeverNegative()
     {
         var items = new List<Item> { new Item { Name = "Normal", SellIn = 5, Quality = 0 } };
+        var app = new GildedRose(items);
+        app.UpdateQuality();
+        Assert.That(items[0].Quality, Is.EqualTo(0));
+    }
+
+    [Test]
+    public void NormalItem_QualityNeverNegative_AfterSellDate()
+    {
+        var items = new List<Item> { new Item { Name = "Normal", SellIn = -1, Quality = 0 } };
         var app = new GildedRose(items);
         app.UpdateQuality();
         Assert.That(items[0].Quality, Is.EqualTo(0));
