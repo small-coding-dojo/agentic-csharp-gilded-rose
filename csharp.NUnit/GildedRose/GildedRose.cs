@@ -29,7 +29,7 @@ public class GildedRose
             UpdateNormalItem(item);
 
         if (item.Name != "Sulfuras, Hand of Ragnaros")
-            item.SellIn = item.SellIn - 1;
+            item.SellIn--;
 
         if (item.SellIn < 0)
         {
@@ -66,12 +66,12 @@ public class GildedRose
     private void IncreaseQuality(Item item)
     {
         if (item.Quality < 50)
-            item.Quality = item.Quality + 1;
+            item.Quality++;
     }
 
     private void DecreaseQuality(Item item)
     {
         if (item.Quality > 0)
-            item.Quality = item.Quality - 1;
+            item.Quality--;
     }
 }
