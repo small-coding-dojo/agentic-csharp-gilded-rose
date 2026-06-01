@@ -24,4 +24,13 @@ public class GildedRoseTest
         Assert.That(items[0].Quality, Is.EqualTo(9));
         Assert.That(items[0].SellIn, Is.EqualTo(4));
     }
+
+    [Test]
+    public void NormalItem_QualityDecreasesByTwo_AfterSellDate()
+    {
+        var items = new List<Item> { new Item { Name = "Normal", SellIn = 0, Quality = 10 } };
+        var app = new GildedRose(items);
+        app.UpdateQuality();
+        Assert.That(items[0].Quality, Is.EqualTo(8));
+    }
 }
