@@ -33,4 +33,13 @@ public class GildedRoseTest
         app.UpdateQuality();
         Assert.That(items[0].Quality, Is.EqualTo(8));
     }
+
+    [Test]
+    public void NormalItem_QualityNeverNegative()
+    {
+        var items = new List<Item> { new Item { Name = "Normal", SellIn = 5, Quality = 0 } };
+        var app = new GildedRose(items);
+        app.UpdateQuality();
+        Assert.That(items[0].Quality, Is.EqualTo(0));
+    }
 }
